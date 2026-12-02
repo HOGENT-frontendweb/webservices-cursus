@@ -390,7 +390,7 @@ CMD ["node", "dist/src/main"]
 1. Deze lijnen zijn identiek aan de `Dockerfile` van de front-end, we willen hier wederom gebruik kunnen maken van pnpm.
 2. Deze lijn zorgt ervoor dat pnpm geen release age nodig heeft voor het installeren van dependencies. Indien deze lijn er niet staat kan het zijn dat we een dag moeten wachten voor te builden. Dit is over het algemeen wel een slim idee voor security redenen, maar in onze development omgeving is dit niet nodig en enkel omslachtig.
 
-Indien dit niet lukt, controleer zeker de logs van de docker build. Hoogst waarschijnlijk is dit een probleem met de lockfile of met de approve-builds. Hiervoor kan je dan best de lockfile en node_modules eens verwijderen en opnieuw `pnpm install` doen, zodat je daarna `pnpm approve-builds` kan uitvoeren.
+Indien dit niet lukt, controleer zeker de logs van de docker build. Hoogst waarschijnlijk is dit een probleem met de lockfile of met de approve-builds. Hiervoor kan je dan best de lockfile en node_modules eens verwijderen en opnieuw `pnpm install` doen, zodat je daarna `pnpm approve-builds` kan uitvoeren. Het kan ook zijn dat de `main` file niet in `dist/src/main` staat, maar in `dist/main`. In dat geval moet je de CMD aanpassen naar `CMD ["node", "dist/main"]`.
 
 ##### Docker Compose bestand
 
