@@ -25,7 +25,7 @@ Dit proces is niet meer van deze tijd. De klant verwacht dat er regelmatig nieuw
 
 Het internet heeft ervoor gezorgd dat updates heel snel kunnen uitrollen. Voor webapplicaties gaat het zelfs zo ver dat men daar niet spreekt over versies. Niemand zal ooit zeggen: "Ik draai nog versie 7 van Facebook, nog geen tijd gehad om naar versie 8 te upgraden.".
 
-Het verschil tussen Continuous Integration (CI) en Continuous Delivery (CD) is dat CI het proces is waarbij de code van verschillende programmeurs samen wordt gebracht in één werkende applicatie. CD is het proces waarbij de applicatie automatisch wordt uitgerold naar de klant. In deze cursus doen we beide, elke nieuwe push naar de main branch zorgt ervoor dat de applicatie automatisch wordt uitgerold.
+Het verschil tussen Continuous Integration (CI) en Continuous Delivery (CD) is dat CI het proces is waarbij de code van verschillende programmeurs samen wordt gebracht in één werkende applicatie. CD is het proces waarbij de applicatie automatisch wordt uitgerold naar de klant.
 
 Al snel bleek dat de manier om software snel in een stabiele staat te krijgen, was om ervoor te zorgen dat de software **altijd** stabiel was. Het streven wordt om in git (of een ander versiebeheersysteem) altijd een stabiele branch te hebben. Deze branch kan bij wijze van spreken op elk moment uitgerold worden naar de klant. Dit is de **master of main branch**.
 
@@ -76,7 +76,13 @@ Zo zullen we beginnen met een eerste, maar naïve poging, waarbij we telkens een
 
 Bij de eerste, maar naïve poging zullen we van onze applicatie een build maken. Hiervoor gaan we gebruik maken van het build-script.
 Voer hiervoor `pnpm build` uit.
-Deze build zal ervoor zorgen dat we een folder genaamd `dist` krijgen.
+Deze build compileert en bundelt de React/TypeScript-code voor productie en zal ervoor zorgen dat we een folder genaamd `dist` krijgen. Deze bevat o.a.
+
+- index.html: de startpagina. Die verwijst naar de JavaScript- en CSS-bundles
+- assets/index-….js: de gebundelde React-app en code
+- assets/index-….css: de gebundelde stijlen
+- lettertypen en afbeeldingen/iconen
+
 Deze gaan we laten draaien dankzij een Nginx-server in docker.
 
 ##### Nginx

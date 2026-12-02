@@ -218,6 +218,12 @@ async function bootstrap() {
   });
 
   // ...
+  // 👇 2
+   exceptionFactory: (errors: ValidationError[] = []) => {
+        if (!log.disabled) {
+          console.log(errors);
+        }
+  // ...
 
   // 👇 2
   if (!log.disabled) {
@@ -231,7 +237,7 @@ async function bootstrap() {
 ```
 
 1. We schakelen de logger op applicatieniveau uit. Helaas kunnen we op dit punt nog geen gebruik maken van de `ConfigService` aangezien de applicatie nog niet is opgestart. Daarom gebruiken we hier de environment variabele rechtstreeks.
-2. Wrap de `app.useLogger` call in een conditie die nagaat of logging is uitgeschakeld.
+2. Wrap de `app.useLogger` call en het loggen van de validationerrors  in een conditie die nagaat of logging is uitgeschakeld.
 
 Als je dit wil testen, voeg de environment variabele `LOG_DISABLED` toe aan je `.env` bestand en zet deze op `true`. Start de applicatie opnieuw op en voer een aantal requests uit. Je zal zien dat er geen logging meer gebeurt van deze requests in de console. Uiteraard worden andere logs wel getoond (bv. logs van Nest tijdens de opstart).
 
