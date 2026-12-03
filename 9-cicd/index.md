@@ -454,8 +454,6 @@ AUTH_JWT_SECRET=eensuperveiligsecretvoorinproduction
 
 1. In de `DATABASE_URL` staat na de @-teken `db`. Dit is de naam van de service in de docker compose file. Dit is omdat we hier gebruik maken van de interne DNS van docker compose.
 
-Dit geheel kan je tot slot uitvoeren met het commando `docker compose -f docker-compose-backend.yml up`. Eventueel voeg je nog optie -d uit om dit als background process te starten.
-
 ##### Dockerignore
 
 Vergeet ook niet om nog een bestand `.dockerignore` aan te maken in de root van de backend, met de volgende inhoud:
@@ -474,6 +472,10 @@ eslint.config.mjs
 jest-e2e.config.ts
 node_modules
 ```
+
+##### Starten
+
+Dit geheel kan je tot slot uitvoeren met het commando `docker compose -f docker-compose-backend.yml up`. Eventueel voeg je nog optie -d uit om dit als background process te starten. Het kan zijn dat je eerst drizzle errors krijgt, dit is omdat de database nog niet volledig opgestart is. De `restart: unless-stopped` zorgt ervoor dat de backend automatisch opnieuw opstart, en dit zal dan uiteindelijk wel lukken.
 
 ##### Problemen
 
@@ -623,13 +625,27 @@ De laatste stap is het opstarten van de applicatie via `docker compose`.
 Let er hier bij op dat we in het eerste deel van dit hoofdstuk een aparte docker-compose file hebben gebruikt voor front-end en back-end.
 Het is eenvoudiger om deze te combineren tot één enkele docker-compose file, hoewel dit niet strikt noodzakelijk is.
 
-Let erbij op dat je nog enkele wijzigingen moet doen:
+Maak hiervoor een bestand `docker-compose.yml` aan in de root van de VPS via de instructie `nano docker-compose.yml`, met de inhoud van de front-end en back-end docker compose files samengevoegd. Let erbij op dat je nog enkele wijzigingen moet doen:
 
-- Bij de frontend-service moet de `VITE_API_URL` ingesteld worden op `https://GXX-webservices.vichogent.be/api`.
-- Bij de backend-service moet een `.env.production` bestand toegevoegd worden. Deze is gelijkaardig aan de `.env.docker-local` die we eerder maakten, enkel de `CORS_ORIGINS` moet ingesteld worden op `["https://GXX-frontendweb.vichogent.be"]`.
+- Bij de frontend-service moet
+  - de `context` ingesteld worden op de folder waar de Dockerfile voor de frontend-code staat.
+  - de `VITE_API_URL` ingesteld worden op `https://GXX-webservices.vichogent.be/api`.
+- Bij de backend-service moet
+  - de `context` ingesteld worden op de folder waar de Dockerfile voor de backend-code staat
+  - de `env_file` ingesteld worden op `.env.production`.
+
+Maak vervolgens een bestand `.env.production` aan in de root van de VPS via de instructie `nano .env.production`, met de de inhoud uit de `.env.docker-local` die we eerder maakten, enkel de `CORS_ORIGINS` moet ingesteld worden op `["https://GXX-frontendweb.vichogent.be"]`.
 
 Eenmaal dit klaargezet is kan je de applicatie opstarten met `docker compose up -d` (indien je file anders heet dan `docker-compose.yml` mag je de -f optie niet vergeten).
+
 Dit kan soms een error geven op pnpm build/install instructies, indien dit voorvalt probeer je best gewoon eens opnieuw. Dit komt vermoedelijk door een timing probleem in de docker build, maar vanwege de caching in docker zal hij alle voorgaande layers niet opnieuw moeten uitvoeren.
+
+Je kan de applicatie stoppen met `docker compose down`.
+
+Indien je wijzigingen hebt aangebracht in je code in je repo, dan kan je met een `git pull` de code updaten (zorg dat je hiervoor in de juiste folder staat, gebruik het `dir` commando) en vervolgens opnieuw `docker compose up -d --build` uitvoeren om de applicatie te herstarten.
+Indien je wijzigingen aanbrengt in de code en opnieuw wil builden, moet je telkens de Docker image verwijderen, want anders zorgen de caching van layers en versioning van Docker ervoor dat de vorige versie gebruikt wordt. De `--build` optie zorgt ervoor dat de image opnieuw gebouwd wordt.
+
+Met `exit` kan je de SSH sessie afsluiten, maar de applicatie zal blijven draaien.
 
 ### Seeding
 
